@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Baretto Civico 1907 · Bar a Bergamo</title>
+<meta name="description" content="Il Baretto Civico 1907, bar di quartiere a Bergamo in Viale Giulio Cesare 15. Colazioni, caffè e compagnia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --navy:#101B2B;
+  --ivory:#F3EBDD;
+  --ink:#171717;
+  --blue:#164B86;
+  --steel:#6C8299;
+  --ivory-deep:#E6DCC8;      /* ivory leggermente più scuro, per superfici */
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --wrap:1280px;
+  --pad:clamp(20px,5vw,64px);
+  --header-h:78px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.on-dark :focus-visible,.site-header :focus-visible,.site-footer :focus-visible{outline-color:var(--ivory)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(2.2rem,5vw,4rem)}
+p{margin:0 0 1em;max-width:58ch}
+.section{padding:clamp(72px,11vw,150px) 0}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-block;font:600 .8rem/1 var(--sans);letter-spacing:.14em;text-decoration:none;padding:1.05em 1.7em;border:1.5px solid currentColor;border-radius:2px;transition:background-color .25s,color .25s,border-color .25s}
+.btn-light{color:var(--ivory)}
+.btn-light:hover{background:var(--ivory);color:var(--navy);border-color:var(--ivory)}
+.btn-blue{background:var(--blue);border-color:var(--blue);color:var(--ivory)}
+.btn-blue:hover{background:var(--navy);border-color:var(--navy)}
+
+/* ============ HEADER ============ */
+.site-header{position:sticky;top:0;z-index:50;background:var(--navy);color:var(--ivory);border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s,box-shadow .3s}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--header-h);transition:height .3s}
+.site-header.scrolled{background:rgba(16,27,43,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(108,130,153,.35);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.site-header.scrolled .header-inner{height:62px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo-main{font-family:var(--serif);font-weight:800;font-size:1.55rem;letter-spacing:.06em}
+.logo-sub{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.62rem;font-weight:600;letter-spacing:.42em;color:var(--steel)}
+.logo-sub::before{content:"";width:22px;height:1px;background:var(--steel)}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px)}
+.nav a{font-size:.95rem;text-decoration:none;position:relative;padding:6px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ivory);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{padding:.95em 1.35em;margin-left:6px}
+.menu-toggle{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;position:relative}
+.menu-toggle span{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .3s,opacity .3s,top .3s}
+.menu-toggle span:nth-child(1){top:14px}.menu-toggle span:nth-child(2){top:21px}.menu-toggle span:nth-child(3){top:28px}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+
+/* ============ HERO (spazio riservato alla foto 1280×720) ============ */
+.hero{position:relative;width:100%;aspect-ratio:16 / 9;background:var(--navy);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* тёмная подложка слева */
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(16,27,43,.88) 0%,rgba(16,27,43,.6) 35%,rgba(16,27,43,0) 65%);
+}
+
+.hero-text{
+  position:absolute;z-index:1;
+  left:var(--pad);top:50%;transform:translateY(-50%);
+  max-width:min(560px,45%);color:var(--ivory);
+}
+.hero-text h1{font-size:clamp(2.2rem,5.5vw,5rem);font-weight:800;line-height:1;margin-bottom:.4em}
+.hero-text p{font-size:clamp(1rem,1.5vw,1.3rem);margin-bottom:1.6em}
+
+/* ============ IL BARETTO ============ */
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,7vw,110px);align-items:end}
+.intro h2{font-size:clamp(2.6rem,6.4vw,5.6rem);font-weight:800}
+.intro h2 em{font-weight:400}
+.intro-text p:first-child{font-family:var(--serif);font-size:1.4rem;line-height:1.45}
+
+/* ============ LA STORIA ============ */
+.story{background:var(--navy);color:var(--ivory);position:relative;overflow:hidden}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.story-year{font-family:var(--serif);font-weight:800;font-size:clamp(7rem,21vw,19rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--steel);user-select:none}
+.story-year small{display:block;margin-top:.9rem;font:600 .7rem/1 var(--sans);letter-spacing:.42em;color:var(--steel);-webkit-text-stroke:0}
+.story h2{margin-bottom:.6em}
+.story p{color:rgba(243,235,221,.84)}
+.story .pull{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.35;color:var(--ivory);border-left:3px solid var(--blue);padding-left:1.1rem;margin-top:1.8rem}
+
+/* ============ L'ATMOSFERA ============ */
+.atmo-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,6vw,72px)}
+.atmo-head p{margin:0;color:#3b3b3b}
+.atmo-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px)}
+.tile{padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;border-radius:2px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{transform:translateY(-6px)}
+.tile h3{font-size:clamp(1.8rem,3.2vw,2.8rem);margin-bottom:.45em}
+.tile p{margin:0;font-size:1rem;max-width:42ch}
+.tile-a{grid-column:1 / span 7;min-height:440px;background:var(--navy);color:var(--ivory)}
+.tile-a h3{font-size:clamp(2.2rem,4.6vw,4rem);font-weight:800}
+.tile-a p{color:rgba(243,235,221,.82)}
+.tile-b{grid-column:8 / span 5;margin-top:clamp(40px,7vw,110px);min-height:300px;background:var(--blue);color:var(--ivory)}
+.tile-c{grid-column:3 / span 7;min-height:260px;background:var(--ivory-deep);color:var(--ink);border:1.5px solid var(--ink)}
+.tile-c h3 em{font-weight:400;color:var(--blue)}
+.stripe{display:flex;height:6px;width:96px;margin-bottom:1.2rem}
+.stripe i{flex:1}.stripe i:nth-child(1){background:var(--blue)}.stripe i:nth-child(2){background:var(--ink)}
+
+/* ============ DOVE SIAMO ============ */
+.where{background:var(--ivory-deep)}
+.where-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.address{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.25;margin:1.2rem 0 2rem;font-style:normal}
+.address span{display:block;color:var(--blue)}
+.map{aspect-ratio:4 / 3;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;background:var(--ivory-deep)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+/* TODO: inserire qui l'iframe della mappa (es. Google Maps / OpenStreetMap) al posto di questo blocco */
+
+/* ============ CONTATTI ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,96px)}
+.contact-list{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.contact-list li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:1.3rem 0;border-bottom:1px solid rgba(23,23,23,.25)}
+.contact-list b{font-weight:600}
+.contact-list span{color:#4a4a4a}
+.contact-list a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: opacity .2s;
+}
+
+.contact-list a:hover {
+  opacity: .7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ph{border-bottom:1px dashed var(--steel)}
+
+/* ============ FOOTER ============ */
+.site-footer{background:var(--navy);color:var(--ivory);padding:72px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.site-footer h4{font:600 .8rem/1 var(--sans);letter-spacing:.14em;color:var(--steel);margin:0 0 1.2rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.site-footer a{text-decoration:none;opacity:.88;transition:opacity .2s}
+.site-footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.footer-name{font-family:var(--serif);font-size:1.7rem;font-weight:800;line-height:1.1;margin-bottom:.6rem}
+.footer-bottom{margin-top:56px;padding-top:22px;border-top:1px solid rgba(108,130,153,.35);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.88rem;color:var(--steel)}
+
+/* ============ REVEAL ============ */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .menu-toggle{display:block}
+  .nav{position:fixed;inset:var(--header-h) 0 auto 0;background:var(--navy);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--pad) 28px;border-bottom:1px solid rgba(108,130,153,.35);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+  .nav.open{opacity:1;transform:none;visibility:visible}
+  .nav a:not(.btn){padding:16px 0;font-size:1.15rem;border-bottom:1px solid rgba(108,130,153,.25)}
+  .nav a:not(.btn)::after{display:none}
+  .nav .btn{margin:22px 0 0;text-align:center}
+  .intro-grid,.story-grid,.where-grid,.contact-grid{grid-template-columns:1fr}
+  .atmo-head{flex-direction:column;align-items:start}
+  .tile-a,.tile-b,.tile-c{grid-column:1 / -1;margin-top:0}
+  .tile-a{min-height:340px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  :root{--header-h:68px}
+  .logo-main{font-size:1.3rem}
+  .contact-list li{grid-template-columns:1fr;gap:4px}
+  .footer-grid{grid-template-columns:1fr}
+  .story-year{font-size:34vw}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media (max-width:760px){
+  .hero{aspect-ratio:auto;display:flex;flex-direction:column}
+  .hero img{position:static;aspect-ratio:16 / 9;height:auto}
+  .hero::after{display:none}
+  .hero-text{position:static;transform:none;max-width:none;padding:28px var(--pad) 36px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="Il Baretto Civico 1907, torna in alto">
+      <span class="logo-main">IL BARETTO</span>
+      <span class="logo-sub">CIVICO 1907</span>
+    </a>
+    <button class="menu-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Navigazione principale">
+      <a href="#il-baretto">Il Baretto</a>
+      <a href="#la-storia">La Storia</a>
+      <a href="#atmosfera">L'atmosfera</a>
+      <a href="#dove-siamo">Dove siamo</a>
+      <a href="#contatti">Contatti</a>
+      <a href="#dove-siamo" class="btn btn-light">VIENI A TROVARCI</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO: spazio vuoto 16:9 per la foto 1280×720 ============ -->
+<div class="hero" id="hero">
+  <img src="img/Hero.jpg" alt="Il Baretto Civico 1907, Bergamo">
+  <div class="hero-text">
+    <h1>Il bar di Bergamo<br>dal 1907.</h1>
+    <p>Colazioni, caffè e buona compagnia.</p>
+    <a href="#dove-siamo" class="btn btn-light">VIENI A TROVARCI</a>
+  </div>
+</div>
+<!-- ============ IL BARETTO ============ -->
+<section class="section intro" id="il-baretto">
+  <div class="wrap intro-grid">
+    <h2 class="reveal">Un caffè al banco, <em>due chiacchiere</em> e la giornata parte meglio.</h2>
+    <div class="intro-text reveal">
+      <p>Il Baretto è il bar dove ci si ferma. Per il cappuccino e la brioche del mattino, per una colazione fatta con calma, per l'appuntamento con gli amici.</p>
+      <p>Qui si entra come si entra in un posto di casa: si saluta, si ordina, ci si siede o si resta in piedi al bancone. Il resto lo fa la buona compagnia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA STORIA ============ -->
+<section class="section story on-dark" id="la-storia">
+  <div class="wrap story-grid">
+    <div class="story-year reveal" aria-hidden="true">1907<small>CIVICO</small></div>
+    <div class="reveal">
+      <h2>Un bar che porta la sua storia nel nome.</h2>
+      <p>Nel nome c'è un anno, il 1907, e c'è un civico. Basta questo per capire che il Baretto è un luogo con radici, legato al suo quartiere e alla città in cui vive.</p>
+      <p>È uno di quei posti dove le persone si incontrano da sempre: chi passa ogni mattina, chi torna dopo anni, chi si dà appuntamento &laquo;al Baretto&raquo; senza bisogno di aggiungere altro.</p>
+      <p class="pull">Un punto di ritrovo, prima di tutto. Il resto sono tazzine, tavolini e voci.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ L'ATMOSFERA ============ -->
+<section class="section atmo" id="atmosfera">
+  <div class="wrap">
+    <div class="atmo-head reveal">
+      <h2>L'atmosfera</h2>
+      <p>Tre modi di vivere il Baretto, dalla prima tazzina alla sera.</p>
+    </div>
+    <div class="atmo-grid">
+      <article class="tile tile-a reveal">
+        <h3>Colazioni e caffè</h3>
+        <p>Il caffè giusto, il cappuccino caldo, la brioche appena presa. Il rito del mattino, ogni giorno uguale e ogni giorno buono.</p>
+      </article>
+      <article class="tile tile-b reveal">
+        <h3>Momenti di convivialità</h3>
+        <p>Un aperitivo, una pausa, una chiacchierata che si allunga. Al Baretto c'è sempre un posto per stare insieme.</p>
+      </article>
+      <article class="tile tile-c reveal">
+        <div class="stripe" aria-hidden="true"><i></i><i></i></div>
+        <h3>La passione per Bergamo <em>e i suoi colori</em></h3>
+        <p>Il calcio, la città, le discussioni del bancone. Qui l'amore per Bergamo si vive ogni giorno, con i suoi colori.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOVE SIAMO ============ -->
+<section class="section where" id="dove-siamo">
+  <div class="wrap where-grid">
+    <div class="reveal">
+      <h2>Dove siamo</h2>
+      <address class="address">Viale Giulio Cesare 15<span>24124 Bergamo (BG)</span></address>
+      <p>Ci trovi in Viale Giulio Cesare, a Bergamo. Passa a bere un caffè: la porta è aperta.</p>
+      <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&query=Viale+Giulio+Cesare+15+24124+Bergamo" target="_blank" rel="noopener">COME RAGGIUNGERCI</a>
+    </div>
+        <div class="map reveal">
+        <iframe
+            title="Mappa: Il Baretto Civico 1907, Viale Giulio Cesare 15, Bergamo"
+            src="https://www.google.com/maps?q=Viale+Giulio+Cesare+15+24124+Bergamo&output=embed&hl=it"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+        </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="section contact" id="contatti">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <h2>Contatti</h2>
+      <p style="margin-top:1.2rem">Per informazioni, prenotazioni o un semplice saluto, scrivici o chiamaci.</p>
+    </div>
+    <ul class="contact-list reveal">
+        <li>
+            <b>Indirizzo</b>
+            
+            <a href="https://www.google.com/maps/search/?api=1&query=Viale+Giulio+Cesare+15+24124+Bergamo"><span>Viale Giulio Cesare 15, 24124 Bergamo</span></a> 
+        </li>
+        <li>
+            <b>Telefono</b>
+            <a href="tel:+39035237388">+39 035 237388</a>
+        </li>
+        <li>
+            <b>Facebook</b>
+            <a href="https://www.facebook.com/ilbarettocivico1907/?locale=it_IT"
+            target="_blank" rel="noopener">
+            Il Baretto Civico 1907
+            </a>
+        </li>
+        <li>
+            <b>Instagram</b>
+            <a href="https://www.instagram.com/barettocivico1907/?locale=it_IT"
+            target="_blank" rel="noopener">
+            Il Baretto Civico 1907
+            </a>
+        </li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-name">Il Baretto<br>Civico 1907</div>
+        <p style="color:var(--steel);margin:0">Bar a Bergamo.</p>
+      </div>
+      <div>
+        <h4>NAVIGAZIONE</h4>
+        <ul>
+          <li><a href="#il-baretto">Il Baretto</a></li>
+          <li><a href="#la-storia">La Storia</a></li>
+          <li><a href="#atmosfera">L'atmosfera</a></li>
+          <li><a href="#dove-siamo">Dove siamo</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>INDIRIZZO</h4>
+        <address style="font-style:normal;line-height:1.7">Viale Giulio Cesare 15<br>24124 Bergamo (BG)</address>
+      </div>
+      <div>
+        <h4>SOCIAL</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/barettocivico1907/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.facebook.com/ilbarettocivico1907/?locale=it_IT" target="_blank">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Il Baretto Civico 1907. Tutti i diritti riservati.</span>
+      <span>Viale Giulio Cesare 15, Bergamo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var header=document.querySelector('.site-header');
+  var toggle=document.querySelector('.menu-toggle');
+  var nav=document.getElementById('nav');
+
+  // Header: cambia aspetto allo scroll
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY>24); }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  // Menu mobile
+  function setMenu(open){
+    nav.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+    toggle.setAttribute('aria-label',open?'Chiudi il menu':'Apri il menu');
+  }
+  toggle.addEventListener('click',function(){ setMenu(!nav.classList.contains('open')); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setMenu(false); });
+  window.addEventListener('resize',function(){ if(window.innerWidth>980) setMenu(false); });
+
+  // Scroll morbido (con offset dell'header sticky gestito da scroll-padding-top)
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id.length<2) return;
+      var target=document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      setMenu(false);
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      history.replaceState(null,'',id);
+    });
+  });
+
+  // Reveal discreto allo scroll
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
